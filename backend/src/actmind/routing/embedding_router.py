@@ -27,7 +27,11 @@ class EmbeddingRouter:
             cursor += size
 
     async def candidates(
-        self, text: str, weak_scores: dict[str, float], top_k: int
+        self,
+        text: str,
+        weak_scores: dict[str, float],
+        top_k: int,
+        required_intents: set[str] | None = None,
     ) -> list[RouteCandidate]:
         query_vector = (await self.provider.embed([text]))[0]
         results: list[RouteCandidate] = []
@@ -44,5 +48,12 @@ class EmbeddingRouter:
                     score=min(score, 1.0),
                 )
             )
-        return sorted(results, key=lambda item: item.score, reverse=True)[:top_k]
-
+        ranked = sorted(results, key=lambda item: item.score, reverse=True)
+        selected = ranked[:top_k]
+        for required in required_intents or set():
+            if any(item.intent == required for item in selected):
+                continue
+            candidate = next((item for item in ranked if item.intent == required), None)
+            if candidate:
+                selected[-1] = candidate
+        return selected

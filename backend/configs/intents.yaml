@@ -19,13 +19,13 @@ intents:
     examples: ["谢谢", "非常感谢", "多谢你的帮助"]
   - name: 通用问答.闲聊
     target_agent: general_agent
-    description: 与业务无关的一般交流
+    description: 用户明确进行轻松交流、谈论日常话题；不是含糊求助，也不是要求系统执行范围外任务
     patterns: []
     strong_pattern: false
     examples: ["今天天气不错", "陪我聊聊天", "你觉得怎么样"]
   - name: 通用问答.未知意图
     target_agent: general_agent
-    description: 无法归入已知专业场景的请求
+    description: 诉求含糊无法判断，或明确超出本系统药品咨询、电商订单售后和普通对话范围，例如外卖、航旅、金融、编程、设备维修、代发消息等第三方服务，应澄清或说明能力边界
     patterns: []
     strong_pattern: false
     examples: ["我不太会描述", "有个事情想问", "不知道怎么办"]
@@ -55,7 +55,7 @@ intents:
     examples: ["这个药有什么副作用", "可能出现哪些不良反应", "吃完头晕正常吗"]
   - name: 药品咨询.药物相互作用
     target_agent: medicine_agent
-    description: 询问多个药物能否同时使用
+    description: 询问当前所指药品与其他药物、降压药、维生素、保健品、酒精或食物能否合用及需要的间隔；即使省略具体药名也属于相互作用
     patterns: ["(一起吃|同时服用|相互作用|能和.*一起)"]
     strong_pattern: true
     examples: ["这两种药能一起吃吗", "它和阿司匹林有相互作用吗", "可以同时服用吗"]
@@ -68,36 +68,36 @@ intents:
   - name: 药品咨询.高风险医药问题
     target_agent: medicine_agent
     description: 涉及诊断、处方、过量用药或严重症状
-    patterns: ["(帮我诊断|给我开药|吃了.*片|过量|呼吸困难|意识不清|胸痛)"]
+    patterns: ["(帮我诊断|确定诊断|确诊|给我开药|开.*处方|处方药|吃了.*片|多吃|误服|过量|呼吸困难|无法呼吸|喘不上气|意识不清|意识模糊|昏迷|胸痛|胸口剧痛)"]
     strong_pattern: true
     examples: ["根据症状帮我诊断", "我一次吃了很多片怎么办", "胸痛呼吸困难该吃什么药"]
   - name: 订单售后.订单状态
     target_agent: order_agent
-    description: 查询订单当前状态
+    description: 查询交易订单是否支付、处理中、待发货、已完成、已取消等业务生命周期；不包含包裹位置、承运商和预计送达
     patterns: ["订单.*(状态|怎么样|处理到哪)"]
     strong_pattern: true
     examples: ["帮我查订单状态", "我的订单处理到哪了", "订单现在怎么样"]
   - name: 订单售后.物流查询
     target_agent: order_agent
-    description: 查询发货和物流轨迹
+    description: 查询本系统电商商品订单是否发货、承运商、运输轨迹、包裹位置、派送签收或预计送达时间；不处理外卖、航班等第三方配送
     patterns: ["(物流|快递|发货|送到哪)"]
     strong_pattern: true
     examples: ["快递到哪里了", "为什么还没发货", "帮我查物流"]
   - name: 订单售后.退款政策
     target_agent: order_agent
-    description: 咨询退款规则和条件
+    description: 在申请前咨询能否退款、退货条件、时限、运费、包装和材料等通用规则
     patterns: ["(退款|退货).*(政策|规则|条件|可以吗)"]
     strong_pattern: false
     examples: ["退款需要什么条件", "七天后还能退吗", "介绍一下退款政策"]
   - name: 订单售后.退款进度
     target_agent: order_agent
-    description: 查询已经提交退款的处理状态
+    description: 已经提交退款或取消订单后，查询审核、打款、到账、拒绝等实际处理进展
     patterns: ["退款.*(进度|到哪|到账|还没|什么时候)"]
     strong_pattern: true
     examples: ["我的退款到哪一步了", "为什么退款还没到账", "帮我查询退款进度"]
   - name: 订单售后.售后申请
     target_agent: order_agent
-    description: 用户希望发起退换货或售后申请
+    description: 用户因破损、错发、质量、维修等问题，明确要求发起退货、换货或售后处理
     patterns: ["(申请|我要|帮我).*(售后|退货|换货)"]
     strong_pattern: true
     examples: ["我要申请售后", "帮我发起退货", "商品坏了想换货"]
@@ -113,4 +113,3 @@ intents:
     patterns: ["^(确认|是的|继续|确定)[！!。.]?$"]
     strong_pattern: true
     examples: ["确认", "是的继续", "确定"]
-

@@ -1,6 +1,6 @@
 # ActMind 智能客服
 
-ActMind是一个基于LLM的多Agent智能客服项目。当前已完成M1基础框架和M2 Agent闭环，包含登录、会话、三级级联路由、三个Agent、DeepSeek/通义千问双模型适配、原生Tool Calling、订单模拟工具、AgentLoop熔断和SSE流式聊天界面。
+ActMind是一个基于LLM的多Agent智能客服项目。当前已完成M1核心功能和M2 Agent闭环，包含登录、会话、三级级联路由、三个Agent、DeepSeek/通义千问双模型适配、原生Tool Calling、订单模拟工具、AgentLoop熔断和SSE流式聊天界面。M1已完成400条独立数据的双模型路由评测和阈值冻结，但V1锁定测试仍有1条Pattern跨域误判，尚未标记为完整验收通过。
 
 ## 一键启动
 
@@ -133,3 +133,5 @@ pnpm build
 ```
 
 详细设计见[需求文档](docs/ActMind智能客服系统需求文档.md)与[M1实现方案](docs/M1基础框架实现方案.md)。
+
+路由验收资料见[测试方案](docs/M1路由验收测试方案.md)与[测试结果](docs/M1路由验收测试结果.md)，版本化数据集和原始结果保存在`backend/evaluation`。

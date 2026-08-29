@@ -48,6 +48,7 @@ class RoutingSettings(BaseModel):
     embedding: EmbeddingSettings = EmbeddingSettings()
     llm: LLMRoutingSettings = LLMRoutingSettings()
     fallback_agent: str = "general_agent"
+    fallback_intent: str = "通用问答.未知意图"
     recent_message_limit: int = 8
     message_max_length: int = 4000
 
@@ -94,11 +95,17 @@ async def build_container(settings: Settings) -> Container:
     router = CascadedRouter(
         pattern_router=PatternRouter(intents_file.intents),
         embedding_router=embedding_router,
-        llm_router=LLMRouter(llm, descriptions),
+        llm_router=LLMRouter(
+            llm,
+            descriptions,
+            fallback_intent=routing.fallback_intent,
+            repair_retries=routing.llm.repair_retries,
+        ),
         top_k=routing.embedding.top_k,
         direct_threshold=routing.embedding.direct_threshold,
         min_margin=routing.embedding.min_margin,
         llm_min_confidence=routing.llm.min_confidence,
         fallback_agent=routing.fallback_agent,
+        fallback_intent=routing.fallback_intent,
     )
     return Container(settings, llm, embedding, agents, router, routing, tools, loop_settings)
