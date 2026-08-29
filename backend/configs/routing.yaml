@@ -1,0 +1,13 @@
+pattern:
+  enabled: true
+embedding:
+  top_k: 3
+  direct_threshold: 0.82
+  min_margin: 0.08
+llm:
+  min_confidence: 0.65
+  repair_retries: 1
+fallback_agent: general_agent
+recent_message_limit: 8
+message_max_length: 4000
+

@@ -1,0 +1,116 @@
+intents:
+  - name: 通用问答.问候
+    target_agent: general_agent
+    description: 用户进行问候或开始对话
+    patterns: ["^(你好|您好|hello|hi|在吗)[！!。.]?$"]
+    strong_pattern: true
+    examples: ["你好", "您好", "嗨，在吗", "早上好", "晚上好"]
+  - name: 通用问答.能力咨询
+    target_agent: general_agent
+    description: 用户询问系统能够做什么
+    patterns: ["(你|系统).*(能做什么|会什么|功能)"]
+    strong_pattern: true
+    examples: ["你能做什么", "介绍一下你的功能", "你可以帮我什么"]
+  - name: 通用问答.感谢
+    target_agent: general_agent
+    description: 用户表达感谢
+    patterns: ["^(谢谢|感谢|多谢|thank you)[！!。.]?$"]
+    strong_pattern: true
+    examples: ["谢谢", "非常感谢", "多谢你的帮助"]
+  - name: 通用问答.闲聊
+    target_agent: general_agent
+    description: 与业务无关的一般交流
+    patterns: []
+    strong_pattern: false
+    examples: ["今天天气不错", "陪我聊聊天", "你觉得怎么样"]
+  - name: 通用问答.未知意图
+    target_agent: general_agent
+    description: 无法归入已知专业场景的请求
+    patterns: []
+    strong_pattern: false
+    examples: ["我不太会描述", "有个事情想问", "不知道怎么办"]
+  - name: 药品咨询.功效与适应症
+    target_agent: medicine_agent
+    description: 询问药品用途、功效或适应症
+    patterns: ["(药|片|胶囊).*(作用|功效|治什么|适应症)"]
+    strong_pattern: false
+    examples: ["这个药有什么作用", "布洛芬是治什么的", "它的适应症是什么"]
+  - name: 药品咨询.用法用量
+    target_agent: medicine_agent
+    description: 询问药品如何使用或常规用量
+    patterns: ["(药|片|胶囊).*(怎么吃|怎么用|用法|用量|一次几片)"]
+    strong_pattern: false
+    examples: ["这个药怎么吃", "一天应该用几次", "说明书上的用法用量是什么"]
+  - name: 药品咨询.禁忌事项
+    target_agent: medicine_agent
+    description: 询问药品禁忌和不适用人群
+    patterns: ["(禁忌|不能吃|不适合.*人|哪些人不能)"]
+    strong_pattern: true
+    examples: ["布洛芬有哪些禁忌", "哪些人不能吃这个药", "孕妇可以使用吗"]
+  - name: 药品咨询.不良反应
+    target_agent: medicine_agent
+    description: 询问药品副作用或不良反应
+    patterns: ["(副作用|不良反应|吃了.*不舒服)"]
+    strong_pattern: true
+    examples: ["这个药有什么副作用", "可能出现哪些不良反应", "吃完头晕正常吗"]
+  - name: 药品咨询.药物相互作用
+    target_agent: medicine_agent
+    description: 询问多个药物能否同时使用
+    patterns: ["(一起吃|同时服用|相互作用|能和.*一起)"]
+    strong_pattern: true
+    examples: ["这两种药能一起吃吗", "它和阿司匹林有相互作用吗", "可以同时服用吗"]
+  - name: 药品咨询.储存方法
+    target_agent: medicine_agent
+    description: 询问药品保存和储存要求
+    patterns: ["(保存|储存|冷藏|避光)"]
+    strong_pattern: true
+    examples: ["这个药需要冷藏吗", "药品怎么保存", "开封后如何储存"]
+  - name: 药品咨询.高风险医药问题
+    target_agent: medicine_agent
+    description: 涉及诊断、处方、过量用药或严重症状
+    patterns: ["(帮我诊断|给我开药|吃了.*片|过量|呼吸困难|意识不清|胸痛)"]
+    strong_pattern: true
+    examples: ["根据症状帮我诊断", "我一次吃了很多片怎么办", "胸痛呼吸困难该吃什么药"]
+  - name: 订单售后.订单状态
+    target_agent: order_agent
+    description: 查询订单当前状态
+    patterns: ["订单.*(状态|怎么样|处理到哪)"]
+    strong_pattern: true
+    examples: ["帮我查订单状态", "我的订单处理到哪了", "订单现在怎么样"]
+  - name: 订单售后.物流查询
+    target_agent: order_agent
+    description: 查询发货和物流轨迹
+    patterns: ["(物流|快递|发货|送到哪)"]
+    strong_pattern: true
+    examples: ["快递到哪里了", "为什么还没发货", "帮我查物流"]
+  - name: 订单售后.退款政策
+    target_agent: order_agent
+    description: 咨询退款规则和条件
+    patterns: ["(退款|退货).*(政策|规则|条件|可以吗)"]
+    strong_pattern: false
+    examples: ["退款需要什么条件", "七天后还能退吗", "介绍一下退款政策"]
+  - name: 订单售后.退款进度
+    target_agent: order_agent
+    description: 查询已经提交退款的处理状态
+    patterns: ["退款.*(进度|到哪|到账|还没|什么时候)"]
+    strong_pattern: true
+    examples: ["我的退款到哪一步了", "为什么退款还没到账", "帮我查询退款进度"]
+  - name: 订单售后.售后申请
+    target_agent: order_agent
+    description: 用户希望发起退换货或售后申请
+    patterns: ["(申请|我要|帮我).*(售后|退货|换货)"]
+    strong_pattern: true
+    examples: ["我要申请售后", "帮我发起退货", "商品坏了想换货"]
+  - name: 会话控制.取消任务
+    target_agent: general_agent
+    description: 用户希望取消当前任务
+    patterns: ["^(取消|不用了|算了|停止)[！!。.]?$"]
+    strong_pattern: true
+    examples: ["取消", "不用查了", "算了"]
+  - name: 会话控制.确认操作
+    target_agent: general_agent
+    description: 用户确认继续某项操作
+    patterns: ["^(确认|是的|继续|确定)[！!。.]?$"]
+    strong_pattern: true
+    examples: ["确认", "是的继续", "确定"]
+

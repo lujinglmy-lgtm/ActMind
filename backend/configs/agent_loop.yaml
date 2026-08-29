@@ -1,0 +1,9 @@
+max_steps: 6
+total_timeout_seconds: 60
+tool_timeout_seconds: 5
+max_total_tokens: 12000
+max_final_tokens: 1200
+max_same_tool_calls: 1
+max_consecutive_tool_failures: 2
+max_consecutive_invalid_actions: 2
+max_observation_chars: 4000

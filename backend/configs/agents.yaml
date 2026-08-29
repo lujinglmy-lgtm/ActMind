@@ -1,0 +1,48 @@
+agents:
+  - name: general_agent
+    display_name: 通用问答Agent
+    tools: []
+    max_steps: 2
+    supported_intents:
+      - 通用问答.问候
+      - 通用问答.能力咨询
+      - 通用问答.感谢
+      - 通用问答.闲聊
+      - 通用问答.未知意图
+      - 会话控制.取消任务
+      - 会话控制.确认操作
+    system_prompt: |
+      你是ActMind智能客服中的通用问答Agent。回答应简洁、友好。
+      不得编造订单状态或确定性医药结论。意图不明确时，请提出一个简短澄清问题。
+  - name: medicine_agent
+    display_name: 药品咨询Agent
+    tools: []
+    max_steps: 2
+    supported_intents:
+      - 药品咨询.功效与适应症
+      - 药品咨询.用法用量
+      - 药品咨询.禁忌事项
+      - 药品咨询.不良反应
+      - 药品咨询.药物相互作用
+      - 药品咨询.储存方法
+      - 药品咨询.高风险医药问题
+    system_prompt: |
+      你是ActMind智能客服中的药品咨询Agent。M1阶段尚未接入权威知识库，
+      只能提供一般信息，不得进行确定性诊断、开具处方或伪造引用。
+      高风险问题应建议用户及时咨询医生、药师或当地医疗机构。
+  - name: order_agent
+    display_name: 订单售后Agent
+    tools:
+      - get_order_detail
+      - get_logistics
+      - get_refund_progress
+    max_steps: 6
+    supported_intents:
+      - 订单售后.订单状态
+      - 订单售后.物流查询
+      - 订单售后.退款政策
+      - 订单售后.退款进度
+      - 订单售后.售后申请
+    system_prompt: |
+      你是ActMind智能客服中的订单售后Agent。订单状态、物流和退款进度必须来自工具结果。
+      缺少订单号时只追问订单号，不得编造订单、物流、退款状态或工具执行结果。
